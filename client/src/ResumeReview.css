@@ -1,0 +1,218 @@
+/* --- Core Container --- */
+.resume-reviewer-container {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  flex-grow: 1;
+  box-sizing: border-box;
+
+  @media (max-width: 1024px) {
+    padding: 32px 20px 24px;
+    gap: 18px;
+  }
+}
+
+/* --- ATS Score Component Card --- */
+.score-card {
+  border: 1px solid var(--border);
+  padding: 32px;
+  border-radius: 8px;
+  text-align: center;
+  background: transparent;
+
+  h2 {
+    margin: 0 0 12px;
+    color: var(--text-h);
+  }
+
+  .score-display {
+    font-size: 48px;
+    font-weight: bold;
+    line-height: 1.2;
+
+    &.high-score {
+      color: #4CAF50; /* Green highlight */
+    }
+    &.low-score {
+      color: #FFC107; /* Amber warning */
+    }
+  }
+
+  .score-max {
+    font-size: 20px;
+    color: var(--text-h);
+    opacity: 0.5;
+  }
+
+  /* Progress Tracker Bar styling */
+  .progress-bar-bg {
+    background: var(--border);
+    border-radius: 10px;
+    height: 10px;
+    width: 200px;
+    margin: 16px auto 0;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    background: #4CAF50;
+    height: 100%;
+    border-radius: 10px;
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  @media (max-width: 1024px) {
+    padding: 24px 20px;
+  }
+}
+
+/* --- Text & Lists Elements --- */
+.resume-summary {
+  font-style: italic;
+  margin: 0 0 8px;
+  color: var(--text-h);
+  opacity: 0.85;
+  line-height: 1.6;
+}
+
+/* Base list resets mirroring #next-steps elements */
+.metric-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+
+  li {
+    font-size: 15px;
+    line-height: 1.5;
+    position: relative;
+    padding-left: 14px;
+    color: var(--text-h);
+    opacity: 0.9;
+
+    /* Left dot helper indicator */
+    &::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent, #888);
+    }
+  }
+}
+
+/* --- Form Fields & Textarea Blocks --- */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  box-sizing: border-box;
+
+  .field-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-h);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+
+  textarea {
+    width: 100%;
+    min-height: 140px;
+    padding: 14px 16px;
+    font-size: 15px;
+    line-height: 1.6;
+    font-family: inherit;
+    color: var(--text-h);
+    background: var(--social-bg); /* Shared theme element background */
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    box-sizing: border-box;
+    resize: vertical;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+
+    &::placeholder {
+      color: var(--text-h);
+      opacity: 0.35;
+    }
+
+    &:hover {
+      border-color: var(--accent-border);
+    }
+
+    &:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: var(--shadow);
+    }
+  }
+
+  @media (max-width: 1024px) {
+    .field-label {
+      text-align: center; /* Centers alignment on mobile layout shifts */
+    }
+  }
+}
+
+/* --- Layout Structure (Grid Systems) --- */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: 1fr; /* Switch to stacked row presentation on mobile */
+    gap: 16px;
+  }
+}
+
+/* Shared content box styles */
+.metric-card {
+  background: var(--social-bg); 
+  border: 1px solid transparent;
+  padding: 24px;
+  border-radius: 8px;
+  transition: box-shadow 0.3s ease;
+
+  &:hover {
+    box-shadow: var(--shadow);
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  /* Specific theme semantic branding accents */
+  &.strength h3 {
+    color: #4CAF50;
+  }
+
+  &.weakness h3 {
+    color: #F44336;
+  }
+
+  &.recommendation h3 {
+    color: #2196F3;
+  }
+
+  @media (max-width: 1024px) {
+    padding: 20px;
+    
+    ul {
+      text-align: center;
+      li {
+        padding-left: 0;
+        &::before {
+          content: ""; /* Drop absolute bullet points when lists center-align */
+        }
+      }
+    }
+  }
+}
